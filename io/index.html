@@ -95,6 +95,8 @@ button.act:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
 .qcard pre.code{margin:.4rem 0 .6rem;}
 .choices{display:grid;gap:.55rem;margin-top:.5rem;}
 .choices button{text-align:left;font-family:var(--mono);font-size:.97rem;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.62rem .95rem;cursor:pointer;transition:all .12s;line-height:1.55;}
+.result,.flow .fstep{overflow-wrap:anywhere;min-width:0;}
+.choices button{white-space:pre-wrap;overflow-wrap:anywhere;}
 .choices button:hover:not(:disabled){border-color:var(--cyan);}
 .choices button:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
 .choices button:disabled{cursor:default;opacity:.92;}
@@ -159,10 +161,11 @@ print("Python")             <span class="cm">#    → Hello Python (한 줄!)</s
     <h3><span class="num">02</span>sep 실험실 — 구분자를 바꿔보세요</h3>
     <div class="lab-box">
       <div class="lab-title">INTERACTIVE · print(값들, sep="?")</div>
+      <p class="note">쉼표로 값을 나누고 앞뒤 공백을 정리한 뒤 문자열로 출력합니다. 빈 항목도 문자열로 취급합니다.</p>
       <div class="ctrl">
-        <label>값들(쉼표 구분)</label>
+        <label for="sepVals">값들(쉼표 구분)</label>
         <input type="text" id="sepVals" class="wide" value="1, 2, 3">
-        <label>sep =</label>
+        <label for="sepStr">sep =</label>
         <input type="text" id="sepStr" class="narrow" value="-">
         <button class="act" id="sepBtn">실행</button>
       </div>
@@ -195,7 +198,7 @@ print("Python")             <span class="cm">#    → Hello Python (한 줄!)</s
 <!-- ============ 1. input ============ -->
 <section class="page" id="page1">
   <div class="page-title"><span class="chip">INPUT</span>input() — 키보드로 값 받기</div>
-  <div class="page-sub">input()은 무엇을 입력해도 항상 문자열(str)로 받습니다. 숫자로 쓰려면 int()로 바꿔야 해요!</div>
+  <div class="page-sub">input()은 무엇을 입력해도 항상 문자열(str)로 받습니다. 정수로 계산하려면 int(), 실수로 계산하려면 float()로 바꿔야 해요!</div>
 
   <div class="tcard">
     <h3><span class="num">01</span>input() 네 가지 사용법</h3>
@@ -211,7 +214,7 @@ a, b = map(int, input().split())  <span class="cm"># ④ 두 숫자 한 줄 입�
     <div class="lab-box">
       <div class="lab-title">INTERACTIVE · 입력값을 넣고 두 버튼을 비교해 보세요</div>
       <div class="ctrl">
-        <label>키보드 입력:</label>
+        <label for="tyVal">키보드 입력:</label>
         <input type="text" id="tyVal" class="narrow" value="7">
         <button class="act" id="tyStr">a = input()</button>
         <button class="act" id="tyInt">a = int(input())</button>
@@ -226,7 +229,7 @@ a, b = map(int, input().split())  <span class="cm"># ④ 두 숫자 한 줄 입�
     <div class="lab-box">
       <div class="lab-title">INTERACTIVE · 입력을 바꿔 단계별 변환 보기</div>
       <div class="ctrl">
-        <label>키보드 입력:</label>
+        <label for="mpVal">키보드 입력:</label>
         <input type="text" id="mpVal" class="wide" value="3 5">
         <button class="act" id="mpBtn">분해 실행</button>
       </div>
@@ -239,20 +242,20 @@ a, b = map(int, input().split())  <span class="cm"># ④ 두 숫자 한 줄 입�
 <!-- ============ 2. 패턴 ============ -->
 <section class="page" id="page2">
   <div class="page-title"><span class="chip">PATTERN</span>자주 사용하는 입력 패턴 4가지</div>
-  <div class="page-sub">채점 사이트(코드업, 정올) 문제의 90%는 이 4가지 패턴으로 입력을 받습니다. 몸에 익혀두세요!</div>
+  <div class="page-sub">채점 사이트(코드업, 정올)의 기초 문제에서 이 4가지 입력 패턴을 자주 사용합니다. 몸에 익혀두세요!</div>
   <div id="patArea"></div>
 </section>
 
 <!-- ============ 3. 연습문제 ============ -->
 <section class="page" id="page3">
   <div class="page-title"><span class="chip">PRACTICE</span>입출력 연습문제 15제 (우리형식)</div>
-  <div class="page-sub">입력값을 바꿔가며 「실행」으로 출력을 확인하고, 스스로 코드를 떠올린 뒤 「정답 코드」를 열어 비교하세요.</div>
+  <div class="page-sub">입력값을 바꿔가며 「실행」으로 출력을 확인하고, 스스로 코드를 떠올린 뒤 「정답 코드」를 열어 비교하세요. 실행 기능은 파이썬 코드를 직접 실행하는 대신 자바스크립트로 결과를 재현합니다. 정수 입력은 최대 2,000자리까지 지원합니다.</div>
   <div id="probArea"></div>
 
   <div class="tcard">
     <h3><span class="num">★</span>다음 단계 — 코드업(CodeUp) 도전!</h3>
     <p>① 코드업에 가입하세요! ② 「입출력문」 문제집을 검색해 오늘 배운 패턴으로 직접 채점받아 보세요.</p>
-    <p class="note">여기 15문제와 똑같은 형식이므로, 위에서 연습한 그대로 풀 수 있습니다.</p>
+    <p class="note">여기에서 연습한 입력·출력 패턴을 활용해 문제의 조건에 맞게 풀어 보세요.</p>
   </div>
 </section>
 
@@ -265,7 +268,7 @@ a, b = map(int, input().split())  <span class="cm"># ④ 두 숫자 한 줄 입�
 
 </main>
 
-<footer>SCM · Python 시리즈 01강 — Input / Output</footer>
+<footer>SCM · Python 시리즈 01강 : 컴퓨터공학박사 KIM — Input / Output</footer>
 
 <script>
 "use strict";
@@ -281,16 +284,53 @@ function pyRepr(v){
   return String(v);
 }
 
+
+// Python 3 학습용 시뮬레이터: 정수는 BigInt로 정확하게 계산합니다.
+// CPython의 일반적인 4300자리 십진수 변환 제한보다 작은 학습용 범위를 사용합니다.
+var PY_INT_WS = /^[\x09-\x0d\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g;
+var PY_SPLIT_WS = /[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/;
+var DECIMAL_ZEROES = [48, 1632, 1776, 1984, 2406, 2534, 2662, 2790, 2918, 3046, 3174, 3302, 3430, 3558, 3664, 3792, 3872, 4160, 4240, 6112, 6160, 6470, 6608, 6784, 6800, 6992, 7088, 7232, 7248, 42528, 43216, 43264, 43472, 43504, 43600, 44016, 65296, 66720, 68912, 69734, 69872, 69942, 70096, 70384, 70736, 70864, 71248, 71360, 71472, 71904, 72016, 72784, 73040, 73120, 73552, 92768, 92864, 93008, 120782, 120792, 120802, 120812, 120822, 123200, 123632, 124144, 125264, 130032];
+function pySplit(s){ return s.split(PY_SPLIT_WS).filter(function(x){ return x !== ""; }); }
+function pyInt(s){
+  var t = s.replace(PY_INT_WS, "");
+  t = Array.from(t, function(ch){
+    var cp = ch.codePointAt(0);
+    for (var z of DECIMAL_ZEROES){ if (cp >= z && cp < z + 10) return String(cp - z); }
+    return ch;
+  }).join("");
+  if (!/^[+-]?[0-9](?:_?[0-9])*$/.test(t)) return null;
+  var digits = t.replace(/_/g, "");
+  // Prevent excessive output in this browser-only teaching tool.
+  if (digits.replace(/^[+-]/, "").length > 2000) return null;
+  return BigInt(digits);
+}
+function pyFloorDiv(a,b){
+  var q = a / b, r = a % b;
+  return r !== 0n && ((r < 0n) !== (b < 0n)) ? q - 1n : q;
+}
+function pyMod(a,b){ return a - pyFloorDiv(a,b) * b; }
+function pyUnpack(s, count){
+  var parts = pySplit(s), nums = [];
+  // map은 지연 평가: 언패킹은 필요한 개수 + 1개까지만 확인합니다.
+  for (var i = 0; i < Math.min(parts.length, count + 1); i++){
+    var n = pyInt(parts[i]);
+    if (n === null) return {err: "ValueError: 정수 입력을 확인하세요: " + JSON.stringify(parts[i]), bad: true};
+    nums.push(n);
+  }
+  if (parts.length < count) return {err: "ValueError: not enough values to unpack (expected " + count + ", got " + parts.length + ")", nums: nums};
+  if (parts.length > count) return {err: "ValueError: too many values to unpack (expected " + count + ")", nums: nums};
+  return {nums: nums};
+}
+
 /* ============ 0. sep 실험실 ============ */
 (function(){
   var out = document.getElementById("sepOut");
   function run(){
     var raw = document.getElementById("sepVals").value;
     var sep = document.getElementById("sepStr").value;
-    var vals = raw.split(",").map(function(s){ return s.trim(); }).filter(function(s){ return s !== ""; });
-    if (!vals.length){ out.textContent = "값을 1개 이상 입력해 주세요."; return; }
+    var vals = raw.split(",").map(function(s){ return s.trim(); });
     var sepShow = sep.replace(/ /g, "\u00b7");
-    out.textContent = "print(" + vals.join(", ") + ", sep=\"" + sep + "\")\n출력 → " + vals.join(sep)
+    out.textContent = "print(" + vals.map(function(v){ return JSON.stringify(v); }).join(", ") + ", sep=" + JSON.stringify(sep) + ")\n출력 → " + vals.join(sep)
       + "\n(sep=\"" + sepShow + "\" : 값 사이사이에 끼워짐" + (sep === "" ? " — 빈 문자열이면 딱 붙어요!" : "") + ")";
   }
   document.getElementById("sepBtn").addEventListener("click", run);
@@ -332,10 +372,10 @@ function pyRepr(v){
     out.textContent = "a = input()        # 입력: " + v + "\na 는 문자열 \"" + v + "\"  <str>\nprint(a + a)  →  " + (v + v) + "\n\n문자열끼리 + 는 \"이어붙이기\"입니다!";
   });
   document.getElementById("tyInt").addEventListener("click", function(){
-    var v = document.getElementById("tyVal").value.trim();
-    var n = parseInt(v, 10);
-    if (isNaN(n) || !/^-?\d+$/.test(v)){
-      out.textContent = "a = int(input())   # 입력: " + v + "\nValueError: invalid literal for int() with base 10: '" + v + "'\n\n숫자가 아닌 값은 int()로 바꿀 수 없습니다!";
+    var v = document.getElementById("tyVal").value;
+    var n = pyInt(v);
+    if (n === null){
+      out.textContent = "a = int(input())   # 입력: " + v + "\nValueError: invalid literal for int() with base 10: '" + v + "'\n\n정수 형식인지, 학습용 입력 범위(2,000자리) 이내인지 확인하세요.";
       return;
     }
     out.textContent = "a = int(input())   # 입력: " + v + "\na 는 정수 " + n + "  <int>\nprint(a + a)  →  " + (n + n) + "\n\n정수끼리 + 는 진짜 덧셈입니다!";
@@ -349,7 +389,7 @@ function pyRepr(v){
   function run(){
     var line = document.getElementById("mpVal").value;
     while (flow.firstChild) flow.removeChild(flow.firstChild);
-    var parts = line.trim() === "" ? [] : line.trim().split(/\s+/);
+    var parts = pySplit(line);
 
     function addStep(label, val){
       var s = el("div", "fstep");
@@ -360,32 +400,20 @@ function pyRepr(v){
     }
     function addArrow(){ flow.appendChild(el("span", "arrow", "\u2192")); }
 
-    addStep("input()", "\"" + line + "\"");
+    addStep("input()", JSON.stringify(line));
     addArrow();
-    addStep(".split()", "[" + parts.map(function(p){ return "'" + p + "'"; }).join(", ") + "]");
+    addStep(".split()", "[" + parts.map(function(p){ return JSON.stringify(p); }).join(", ") + "]");
     addArrow();
 
-    var nums = [], bad = null;
-    parts.forEach(function(p){
-      var n = parseInt(p, 10);
-      if (isNaN(n) || !/^-?\d+$/.test(p)) bad = p; else nums.push(n);
-    });
-
-    if (bad !== null){
-      addStep("map(int, ...)", "\u274c");
-      out.textContent = "ValueError: invalid literal for int() with base 10: '" + bad + "'\n숫자가 아닌 값이 섞여 있으면 int 변환에서 오류가 납니다.";
-      return;
-    }
-    addStep("map(int, ...)", nums.join("과 "));
+    var parsed = pyUnpack(line, 2);
+    addStep("map(int, ...)", "map 객체 (언패킹할 때 정수 변환)");
     addArrow();
-    if (nums.length !== 2){
-      addStep("a, b =", "\u274c");
-      out.textContent = (nums.length < 2
-        ? "ValueError: not enough values to unpack (expected 2, got " + nums.length + ")"
-        : "ValueError: too many values to unpack (expected 2)")
-        + "\na, b 두 변수에는 정확히 2개의 값이 필요합니다! (지금 " + nums.length + "개)";
+    if (parsed.err){
+      addStep("a, b =", "✖");
+      out.textContent = parsed.err + "\n정수 2개를 입력해야 합니다.";
       return;
     }
+    var nums = parsed.nums;
     addStep("a, b =", "a=" + nums[0] + ", b=" + nums[1]);
     out.textContent = "a = " + nums[0] + " <int>,  b = " + nums[1] + " <int>\nprint(a + b)  →  " + (nums[0] + nums[1]);
   }
@@ -401,9 +429,9 @@ function pyRepr(v){
       code: "n = int(input())",
       def: "7",
       run: function(v){
-        var t = v.trim();
-        if (!/^-?\d+$/.test(t)) return {err: "ValueError: '" + t + "' 는 정수가 아닙니다."};
-        return {msg: "n = " + parseInt(t, 10) + "  <int>"};
+        var n = pyInt(v);
+        if (n === null) return {err: "ValueError: 정수 형식 또는 입력 범위를 확인하세요."};
+        return {msg: "n = " + n + "  <int>"};
       }
     },
     {
@@ -415,15 +443,13 @@ function pyRepr(v){
       }
     },
     {
-      title: "패턴 3 · 정수 여러 개 입력",
+      title: "패턴 3 · 정수 2개 입력",
       code: "a, b = map(int, input().split())",
       def: "3 5",
       run: function(v){
-        var parts = v.trim() === "" ? [] : v.trim().split(/\s+/);
-        if (parts.length !== 2) return {err: "ValueError: 2개의 값이 필요합니다 (지금 " + parts.length + "개)."};
-        if (!/^-?\d+$/.test(parts[0]) || !/^-?\d+$/.test(parts[1])) return {err: "ValueError: 정수만 입력해 주세요."};
-        var a = parseInt(parts[0], 10), b = parseInt(parts[1], 10);
-        return {msg: "a = " + a + " <int>,  b = " + b + " <int>"};
+        var p = pyUnpack(v, 2);
+        if (p.err) return {err: p.err};
+        return {msg: "a = " + p.nums[0] + " <int>,  b = " + p.nums[1] + " <int>"};
       }
     },
     {
@@ -431,13 +457,14 @@ function pyRepr(v){
       code: "arr = list(map(int, input().split()))",
       def: "1 2 3 4",
       run: function(v){
-        var parts = v.trim() === "" ? [] : v.trim().split(/\s+/);
+        var parts = pySplit(v);
         var nums = [];
         for (var i = 0; i < parts.length; i++){
-          if (!/^-?\d+$/.test(parts[i])) return {err: "ValueError: '" + parts[i] + "' 는 정수가 아닙니다."};
-          nums.push(parseInt(parts[i], 10));
+          var n = pyInt(parts[i]);
+          if (n === null) return {err: "ValueError: 정수 형식 또는 입력 범위를 확인하세요: " + JSON.stringify(parts[i])};
+          nums.push(n);
         }
-        return {msg: "arr = " + pyRepr(nums) + "  <list>  (len = " + nums.length + " — 개수 제한 없음!)"};
+        return {msg: "arr = " + pyRepr(nums) + "  <list>  (len = " + nums.length + " — 입력한 개수만큼 저장)"};
       }
     }
   ];
@@ -455,6 +482,7 @@ function pyRepr(v){
     var row = el("div", "ctrl");
     row.appendChild(el("label", "", "입력:"));
     var f = el("input", "wide");
+    f.id = "patInput" + n; row.querySelector("label").htmlFor = f.id;
     f.type = "text"; f.value = px.def;
     row.appendChild(f);
     var btn = el("button", "act", "실행 ▶");
@@ -475,25 +503,9 @@ function pyRepr(v){
 
 /* ============ 3. 연습문제 15 ============ */
 (function(){
-  function intOf(s){
-    var t = s.trim();
-    if (!/^-?\d+$/.test(t)) return null;
-    return parseInt(t, 10);
-  }
-  function twoInts(s){
-    var p = s.trim().split(/\s+/);
-    if (p.length !== 2) return null;
-    var a = intOf(p[0]), b = intOf(p[1]);
-    if (a === null || b === null) return null;
-    return [a, b];
-  }
-  function threeInts(s){
-    var p = s.trim().split(/\s+/);
-    if (p.length !== 3) return null;
-    var a = intOf(p[0]), b = intOf(p[1]), c = intOf(p[2]);
-    if (a === null || b === null || c === null) return null;
-    return [a, b, c];
-  }
+  function intOf(s){ return pyInt(s); }
+  function twoInts(s){ var p = pyUnpack(s, 2); return p.err ? null : p.nums; }
+  function threeInts(s){ var p = pyUnpack(s, 3); return p.err ? null : p.nums; }
   var VE = "ValueError: 입력 형식을 확인해 주세요.";
 
   var PROBS = [
@@ -526,29 +538,29 @@ function pyRepr(v){
      exIn: ["Python"], exOut: "Hello Python",
      code: "s = input()\nprint(\"Hello\", s)",
      fields: [{l: "입력", v: "Python"}],
-     run: function(v){ return "Hello " + v[0].trim(); }},
+     run: function(v){ return "Hello " + v[0]; }},
     {t: "두 정수의 차 (A−B)", inS: "두 정수", outS: "A-B",
      exIn: ["9 3"], exOut: "6",
      code: "a, b = map(int, input().split())\nprint(a - b)",
      fields: [{l: "입력", v: "9 3"}],
      run: function(v){ var p = twoInts(v[0]); return p ? String(p[0] - p[1]) : VE; }},
-    {t: "두 정수의 몫", inS: "두 정수", outS: "정수 나눗셈 결과",
+    {t: "두 정수의 몫", inS: "두 정수 A, B (B는 0이 아님)", outS: "A // B (나눗셈 결과를 아래쪽 정수로 내림)",
      exIn: ["8 2"], exOut: "4",
-     code: "a, b = map(int, input().split())\nprint(a // b)   # //는 몫!",
+     code: "a, b = map(int, input().split())\nprint(a // b)   # //는 아래쪽 정수로 내림",
      fields: [{l: "입력", v: "8 2"}],
      run: function(v){
        var p = twoInts(v[0]); if (!p) return VE;
-       if (p[1] === 0) return "ZeroDivisionError: integer division or modulo by zero";
-       return String(Math.floor(p[0] / p[1]));
+       if (p[1] === 0n) return "ZeroDivisionError: integer division or modulo by zero";
+       return String(pyFloorDiv(p[0], p[1]));
      }},
-    {t: "두 정수의 나머지", inS: "두 정수", outS: "나머지",
+    {t: "두 정수의 나머지", inS: "두 정수 A, B (B는 0이 아님)", outS: "A % B (0이 아니면 B와 부호가 같은 나머지)",
      exIn: ["9 4"], exOut: "1",
      code: "a, b = map(int, input().split())\nprint(a % b)    # %는 나머지!",
      fields: [{l: "입력", v: "9 4"}],
      run: function(v){
        var p = twoInts(v[0]); if (!p) return VE;
-       if (p[1] === 0) return "ZeroDivisionError: integer division or modulo by zero";
-       return String(((p[0] % p[1]) + Math.abs(p[1])) % Math.abs(p[1]));
+       if (p[1] === 0n) return "ZeroDivisionError: integer modulo by zero";
+       return String(pyMod(p[0], p[1]));
      }},
     {t: "세 정수의 합", inS: "세 정수", outS: "합",
      exIn: ["1 2 3"], exOut: "6",
@@ -559,27 +571,27 @@ function pyRepr(v){
      exIn: ["5"], exOut: "10",
      code: "n = int(input())\nprint(n * 2)",
      fields: [{l: "입력", v: "5"}],
-     run: function(v){ var n = intOf(v[0]); return n === null ? VE : String(n * 2); }},
+     run: function(v){ var n = intOf(v[0]); return n === null ? VE : String(n * 2n); }},
     {t: "세 배로 출력", inS: "정수", outS: "세 배",
      exIn: ["4"], exOut: "12",
      code: "n = int(input())\nprint(n * 3)",
      fields: [{l: "입력", v: "4"}],
-     run: function(v){ var n = intOf(v[0]); return n === null ? VE : String(n * 3); }},
+     run: function(v){ var n = intOf(v[0]); return n === null ? VE : String(n * 3n); }},
     {t: "두 문자열 한 줄로 출력", inS: "두 문자열 (두 줄)", outS: "두 문자열",
      exIn: ["Hello", "Python"], exOut: "Hello Python",
      code: "a = input()\nb = input()\nprint(a, b)",
      fields: [{l: "첫째 줄", v: "Hello"}, {l: "둘째 줄", v: "Python"}],
-     run: function(v){ return v[0].trim() + " " + v[1].trim(); }},
+     run: function(v){ return v[0] + " " + v[1]; }},
     {t: "큰 수 출력", inS: "두 정수", outS: "큰 수",
      exIn: ["3 9"], exOut: "9",
      code: "a, b = map(int, input().split())\nif a > b:\n    print(a)\nelse:\n    print(b)",
      fields: [{l: "입력", v: "3 9"}],
-     run: function(v){ var p = twoInts(v[0]); return p ? String(Math.max(p[0], p[1])) : VE; }},
-    {t: "세 정수의 평균 (정수)", inS: "세 정수", outS: "평균",
+     run: function(v){ var p = twoInts(v[0]); return p ? String(p[0] > p[1] ? p[0] : p[1]) : VE; }},
+    {t: "세 정수의 평균 (내림)", inS: "세 정수가 공백으로 구분되어 입력된다.", outS: "세 수의 평균을 아래쪽 정수로 내림하여 출력한다. 예: 5/3 → 1, -5/3 → -2.",
      exIn: ["3 6 9"], exOut: "6",
-     code: "a, b, c = map(int, input().split())\nprint((a + b + c) // 3)   # 평균이 정수로 떨어지는 입력",
+     code: "a, b, c = map(int, input().split())\nprint((a + b + c) // 3)   # 평균을 아래쪽 정수로 내림",
      fields: [{l: "입력", v: "3 6 9"}],
-     run: function(v){ var p = threeInts(v[0]); return p ? String(Math.floor((p[0] + p[1] + p[2]) / 3)) : VE; }}
+     run: function(v){ var p = threeInts(v[0]); return p ? String(pyFloorDiv(p[0] + p[1] + p[2], 3n)) : VE; }}
   ];
 
   var area = document.getElementById("probArea");
@@ -613,10 +625,11 @@ function pyRepr(v){
     var lab = el("div", "lab-box");
     lab.appendChild(el("div", "lab-title", "INTERACTIVE · 입력을 바꿔 실행해 보세요"));
     var fields = [];
-    pr.fields.forEach(function(fd){
+    pr.fields.forEach(function(fd, fi){
       var row = el("div", "ctrl");
       row.appendChild(el("label", "", fd.l + " :"));
       var f = el("input", "wide");
+      f.id = "probInput" + n + "_" + fi; row.querySelector("label").htmlFor = f.id;
       f.type = "text"; f.value = fd.v;
       row.appendChild(f);
       fields.push(f);
@@ -642,7 +655,7 @@ function pyRepr(v){
 
     runBtn.addEventListener("click", function(){
       var r = pr.run(fields.map(function(f){ return f.value; }));
-      out.textContent = "출력:\n" + r;
+      out.textContent = (/^(ValueError:|ZeroDivisionError:)/.test(r) && ![0,5,12].includes(n) ? "오류:\n" : "출력:\n") + r;
     });
     solBtn.addEventListener("click", function(){
       var showing = solWrap.classList.toggle("show");
@@ -665,7 +678,7 @@ var QUIZ = [
   {q: "input()이 돌려주는 값의 자료형은? (무엇을 입력하든)",
    code: "a = input()",
    c: ["문자열(str)", "정수(int)", "입력에 따라 다름", "실수(float)"], a: 0,
-   s: "input()은 항상 문자열을 반환합니다. 7을 입력해도 \"7\"이라는 문자열! 숫자로 쓰려면 int()가 필요합니다."},
+   s: "input()은 항상 문자열을 반환합니다. 7을 입력해도 \"7\"이라는 문자열! 정수로 계산하려면 int()가 필요합니다."},
   {q: "키보드로 7을 입력했을 때 출력 결과는?", code: "a = input()\nprint(a + a)",
    c: ["77", "14", "7 7", "오류 발생"], a: 0,
    s: "a는 문자열 \"7\"이므로 + 는 이어붙이기가 되어 \"77\"이 출력됩니다. 형변환의 중요성!"},
@@ -680,7 +693,7 @@ var QUIZ = [
    s: "여러 값을 쉼표로 나열하면 공백 한 칸으로 구분되어 출력됩니다. → 3 5"},
   {q: "입력이 \"1 2 3\"일 때 arr의 값은?", code: "arr = list(map(int, input().split()))",
    c: ["[1, 2, 3]", "['1', '2', '3']", "\"1 2 3\"", "[123]"], a: 0,
-   s: "split → 문자열 리스트, map(int, ...) → 정수 변환, list() → 정수 리스트 [1, 2, 3]. 개수 제한 없이 받을 때 씁니다."},
+   s: "split → 문자열 리스트, map(int, ...) → 정수 변환, list() → 정수 리스트 [1, 2, 3]. 입력 개수가 정해져 있지 않을 때도 쓸 수 있습니다."},
   {q: "출력 결과는?", code: "print(\"A\", \"B\", sep=\"\")",
    c: ["AB", "A B", "A\"\"B", "A, B"], a: 0,
    s: "sep=\"\"는 빈 문자열이므로 값 사이에 아무것도 없이 딱 붙어 AB가 됩니다."}
